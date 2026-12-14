@@ -92,7 +92,7 @@
 
   let serverMode = null; // null unknown, true server, false local
   const IS_GH = location.hostname.endsWith('github.io');
-  const WORKER_BASE = 'https://server-worker.dantahewe.workers.dev';
+  const WORKER_BASE = 'https://vonex-backend.onrender.com';
   const GH_ERRORS = {
     bad_credentials: 'Неверный логин или пароль',
     short_login: 'Логин должен быть от 3 символов',
