@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="assets/theme-init.js"></script>
+<title>VONEX — Minecraft Client 1.21.4</title>
+<meta name="description" content="VONEX — приватный Minecraft клиент 1.21.4. Личный кабинет, активация ключа и запуск через лоадер.">
+<link rel="icon" href="vico.ico">
+<meta name="google-site-verification" content="lsv0e2jReJKeJJQPC5s-M_MKjojXXNJHwSFqcltI-xc" />
+<link rel="stylesheet" href="assets/index.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<canvas id="snowGround" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><img class="mark" src="vico.ico" alt="">VONEX</a>
+    <span class="spacer"></span>
+    <button class="season-btn" id="seasonGreen" type="button" aria-label="Зелёные холмы"><svg viewBox="0 0 24 24"><path d="M2 18c3.5-5.5 7-8 11-8 1.8 0 3.4.7 5 2l4 3v3H2z" fill="#57a047"/><path d="M2 21h20v1.8H2z" fill="#2c6e31"/></svg></button>
+    <button class="season-btn" id="seasonSnow" type="button" aria-label="Снежные холмы"><svg viewBox="0 0 24 24"><path d="M2 18c3.5-5.5 7-8 11-8 1.8 0 3.4.7 5 2l4 3v3H2z" fill="#dfe9f4"/><path d="M2 21h20v1.8H2z" fill="#aebfd2"/><circle cx="7" cy="7" r="1.1" fill="#ffffff"/><circle cx="13" cy="4.5" r="0.9" fill="#ffffff"/><circle cx="18" cy="8" r="1" fill="#ffffff"/></svg></button>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Тема">
+      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
+      <svg id="iconMoon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.2A8.6 8.6 0 1 1 9.8 3.4a6.8 6.8 0 0 0 10.8 10.8z"/></svg>
+    </button>
+    <button class="btn btn-ghost btn-sm" id="authBtn" type="button">Войти</button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-bg"></div>
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="wrap inner">
+    <h1>VONEX</h1>
+    <p class="lead">Лучший легит клиент под Funtime, Spookytime, ReallyWorld.</p>
+    <div class="cta">
+      <button class="btn btn-white" id="heroCta" type="button">Создать аккаунт</button>
+      <a class="btn btn-ghost" href="VonexLoader64.exe">Лоадер 64-bit</a>
+      <a class="btn btn-ghost" href="VonexLoader32.exe">Лоадер 32-bit</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+<section class="wrap reveal steps-sec" id="start">
+  <h2>В игру за пару минут</h2>
+  <p class="steps-sub">Никакой возни с настройками: профиль, клиент — и сразу на сервер. Всё остальное лаунчер сделает сам.</p>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+      <h3>Заведите свой профиль</h3>
+      <p>Регистрация на сайте занимает минуту. Один аккаунт — и кабинет, ключ и клиент уже ваши.</p>
+    </div>
+    <div class="step">
+      <div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div>
+      <h3>Возьмите лаунчер</h3>
+      <p>Скачайте лаунчер из личного кабинета и войдите под своим логином — актуальная версия подтянется автоматически.</p>
+    </div>
+    <div class="step">
+      <div class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><path d="M15 13h.01M18 11h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 4.3l.93 4.65A2 2 0 0 0 5.6 15.5h2.9a2 2 0 0 0 1.4-.57l1.06-1.06a2 2 0 0 1 1.42-.58h3.24a2 2 0 0 1 1.42.58l1.06 1.06a2 2 0 0 0 1.4.57h2.9a1.97 1.97 0 0 0 1.97-1.55l.93-4.65A4 4 0 0 0 17.32 5Z"/></svg></div>
+      <h3>Залетайте на сервер</h3>
+      <p>Выберите проект и запускайте. Точное управление и быстрый отклик — с первой же игры.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="wrap reveal">
+  <h2>Подписка</h2>
+  <div class="price-grid">
+    <div class="price"><div class="days">30 дней</div><div class="big">149 ₽</div><div class="per">30 дней доступа</div>
+      <button class="btn btn-ghost buy-btn" type="button">Купить</button></div>
+    <div class="price hot"><div class="days">90 дней</div><div class="big">349 ₽</div><div class="per">90 дней доступа</div>
+      <button class="btn btn-ghost buy-btn" type="button">Купить</button></div>
+    <div class="price"><div class="days">365 дней</div><div class="big">1 299 ₽</div><div class="per">365 дней доступа</div>
+      <button class="btn btn-ghost buy-btn" type="button">Купить</button></div>
+    <div class="price"><div class="days">Beta</div><div class="big">799 ₽</div><div class="per">только с обычной подпиской, на её срок</div>
+      <button class="btn btn-ghost buy-btn" type="button">Купить</button></div>
+  </div>
+</section>
+
+
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> VONEX</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="authModal">
+  <div class="auth-card">
+    <button class="auth-close" id="authClose" type="button" aria-label="Закрыть">×</button>
+    <h3 id="authTitle">Авторизация</h3>
+    <p class="auth-sub" id="authSub">Введите свои данные</p>
+    <div class="auth-tabs">
+      <button id="tabLogin" class="active" type="button">Вход</button>
+      <button id="tabRegister" type="button">Регистрация</button>
+    </div>
+    <input id="authLogin" placeholder="Логин" autocomplete="username">
+    <div id="authEmailWrap"><input id="authEmail" placeholder="Email" autocomplete="email"></div>
+    <input id="authPass" type="password" placeholder="Пароль" autocomplete="current-password">
+    <div id="turnstileBox" class="cf-turnstile-box"></div>
+    <div class="auth-msg" id="authMsg"></div>
+    <button class="btn btn-white" id="authSubmit" type="button">ВОЙТИ</button>
+    <button class="auth-link" id="forgotLink" type="button">Забыли пароль?</button>
+    <div id="resetBox">
+      <input id="resetLogin" placeholder="Логин" autocomplete="username">
+      <input id="resetCode" placeholder="Код от поддержки (6 цифр)" inputmode="numeric" autocomplete="one-time-code">
+      <input id="resetPass" type="password" placeholder="Новый пароль" autocomplete="new-password">
+      <button class="btn btn-white" id="resetSubmit" type="button">Сбросить пароль</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/index.js"></script>
+</body>
+</html>

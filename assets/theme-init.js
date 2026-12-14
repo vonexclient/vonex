@@ -1,0 +1,1 @@
+try{document.documentElement.dataset.theme=localStorage.getItem('vonex_theme')||'dark';document.documentElement.dataset.season=localStorage.getItem('vonex_season')||'summer'}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.season='summer'}

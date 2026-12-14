@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="assets/theme-init.js"></script>
+<title>VONEX — Minecraft Client 1.21.4</title>
+<meta name="description" content="VONEX — приватный Minecraft клиент 1.21.4. Личный кабинет, активация ключа и запуск через лоадер.">
+<link rel="icon" href="vico.ico">
+<meta name="google-site-verification" content="lsv0e2jReJKeJJQPC5s-M_MKjojXXNJHwSFqcltI-xc" />
+<link rel="stylesheet" href="assets/cabinet.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img class="mark" src="vico.ico" alt="">VONEX</a>
+    <span class="spacer"></span>
+    <button class="season-btn" id="seasonGreen" type="button" aria-label="Зелёные холмы"><svg viewBox="0 0 24 24"><path d="M2 18c3.5-5.5 7-8 11-8 1.8 0 3.4.7 5 2l4 3v3H2z" fill="#57a047"/><path d="M2 21h20v1.8H2z" fill="#2c6e31"/></svg></button>
+    <button class="season-btn" id="seasonSnow" type="button" aria-label="Снежные холмы"><svg viewBox="0 0 24 24"><path d="M2 18c3.5-5.5 7-8 11-8 1.8 0 3.4.7 5 2l4 3v3H2z" fill="#dfe9f4"/><path d="M2 21h20v1.8H2z" fill="#aebfd2"/><circle cx="7" cy="7" r="1.1" fill="#ffffff"/><circle cx="13" cy="4.5" r="0.9" fill="#ffffff"/><circle cx="18" cy="8" r="1" fill="#ffffff"/></svg></button>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Тема">
+      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
+      <svg id="iconMoon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.2A8.6 8.6 0 1 1 9.8 3.4a6.8 6.8 0 0 0 10.8 10.8z"/></svg>
+    </button>
+    <button class="btn btn-ghost btn-sm" id="authBtn" type="button">Войти</button>
+  </div>
+</header>
+<button id="heroCta" class="hidden" type="button"></button>
+<section id="cabinet" class="wrap reveal in">
+  <h2>Кабинет</h2>
+  <div class="cabinet-box">
+    <div class="kv"><span class="k">Логин</span><span class="v" id="cabLogin">—</span></div>
+    <div class="kv"><span class="k">UID</span><span class="v mono" id="cabUid">—</span></div>
+    <div class="kv"><span class="k">HWID</span><span class="v mono" id="cabHwid">—</span></div>
+    <div class="kv"><span class="k">Ключ</span><span class="v mono" id="cabKey">—</span></div>
+    <div class="kv"><span class="k">Подписка до</span><span class="v" id="cabExpires">—</span></div>
+    <div class="kv"><span class="k">Срок</span><span class="v" id="cabLeft">—</span></div>
+    <div class="keyform">
+      <input id="cabKeyInput" placeholder="VNX1-XXXX-XXXX-XXXX-X" autocomplete="off">
+      <button class="btn btn-white" id="cabActivate" type="button">Активировать ключ</button>
+    </div>
+    <div class="cab-msg" id="cabMsg"></div>
+    <div class="cab-actions">
+      <a class="btn btn-white" href="VonexLoader64.exe">Скачать 64-bit</a>
+      <a class="btn btn-ghost" href="VonexLoader32.exe">Скачать 32-bit</a>
+      <button class="btn btn-ghost" id="logoutBtn" type="button">Выйти</button>
+    </div>
+    <div class="keyform pass-form">
+      <input id="curPass" type="password" placeholder="Текущий пароль" autocomplete="current-password">
+      <input id="newPass" type="password" placeholder="Новый пароль" autocomplete="new-password">
+      <button class="btn btn-ghost" id="changePassBtn" type="button">Сменить пароль</button>
+    </div>
+    <div class="cab-msg" id="passMsg"></div>
+    <div class="keyform pass-form">
+      <input id="hwidPass" type="password" placeholder="Пароль для сброса HWID" autocomplete="current-password">
+      <button class="btn btn-ghost" id="resetHwidBtn" type="button">Сбросить HWID</button>
+    </div>
+    <div class="cab-msg" id="hwidMsg"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> VONEX</span>
+  </div>
+</footer>
+<div class="modal-overlay" id="authModal">
+  <div class="auth-card">
+    <button class="auth-close" id="authClose" type="button" aria-label="Закрыть">×</button>
+    <h3 id="authTitle">Авторизация</h3>
+    <p class="auth-sub" id="authSub">Введите свои данные</p>
+    <div class="auth-tabs">
+      <button id="tabLogin" class="active" type="button">Вход</button>
+      <button id="tabRegister" type="button">Регистрация</button>
+    </div>
+    <input id="authLogin" placeholder="Логин" autocomplete="username">
+    <div id="authEmailWrap"><input id="authEmail" placeholder="Email" autocomplete="email"></div>
+    <input id="authPass" type="password" placeholder="Пароль" autocomplete="current-password">
+    <div id="turnstileBox" class="cf-turnstile-box"></div>
+    <div class="auth-msg" id="authMsg"></div>
+    <button class="btn btn-white" id="authSubmit" type="button">ВОЙТИ</button>
+    <button class="auth-link" id="forgotLink" type="button">Забыли пароль?</button>
+    <div id="resetBox">
+      <input id="resetLogin" placeholder="Логин" autocomplete="username">
+      <input id="resetCode" placeholder="Код от поддержки (6 цифр)" inputmode="numeric" autocomplete="one-time-code">
+      <input id="resetPass" type="password" placeholder="Новый пароль" autocomplete="new-password">
+      <button class="btn btn-white" id="resetSubmit" type="button">Сбросить пароль</button>
+    </div>
+  </div>
+</div>
+<script src="assets/cabinet.js"></script>
+</body>
+</html>
