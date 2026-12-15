@@ -2,9 +2,12 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   const themeToggle = document.getElementById('themeToggle');
   if (themeToggle) themeToggle.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.classList.add('theme-transition');
+    root.dataset.theme = next;
     try { localStorage.setItem('vonex_theme', next); } catch(e) {}
+    setTimeout(() => root.classList.remove('theme-transition'), 550);
   });
   const seasonMoney = document.getElementById('seasonMoney');
   const seasonSnow = document.getElementById('seasonSnow');

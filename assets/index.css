@@ -129,7 +129,8 @@
   [data-theme="light"][data-season="money"] #seasonMoney,[data-theme="light"][data-season="winter"] #seasonSnow{background:rgba(15,23,42,.10)}
   #snowCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none}
   [data-season="winter"] #snowCanvas{display:block}
-  #moneyCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;display:none}
+  #moneyCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none}
+  .theme-transition,.theme-transition *,.theme-transition *::before,.theme-transition *::after{transition:background-color .45s ease,border-color .45s ease,color .45s ease,fill .45s ease,stroke .45s ease!important}
   [data-season="money"] #moneyCanvas{display:block}
   #authEmailWrap{display:none}
   #authEmailWrap.show{display:block}

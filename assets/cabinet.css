@@ -1,4 +1,5 @@
   :root{--bg:#050506;--card:#101013;--line:rgba(255,255,255,.09);--txt:#f5f5f7;--muted:#9a9aa3;--muted2:#6d6d76;--r:18px}
+  .theme-transition,.theme-transition *,.theme-transition *::before,.theme-transition *::after{transition:background-color .45s ease,border-color .45s ease,color .45s ease,fill .45s ease,stroke .45s ease!important}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:hidden}

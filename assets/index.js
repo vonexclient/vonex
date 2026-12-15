@@ -2,9 +2,12 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   const themeToggle = document.getElementById('themeToggle');
   if (themeToggle) themeToggle.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.classList.add('theme-transition');
+    root.dataset.theme = next;
     try { localStorage.setItem('vonex_theme', next); } catch(e) {}
+    setTimeout(() => root.classList.remove('theme-transition'), 550);
   });
   const seasonMoney = document.getElementById('seasonMoney');
   const seasonSnow = document.getElementById('seasonSnow');
@@ -470,14 +473,16 @@
     }
     function spawn(initial){
       const scale = 0.55 + Math.random() * 0.5;
+      const baseRot = (Math.random() - .5) * 0.9;
       return {
         x: Math.random() * w,
         y: initial ? Math.random() * h : -70 * scale,
         scale,
         vy: 0.16 + Math.random() * 0.26,
-        rot: (Math.random() - .5) * 1.1,
-        vr: (Math.random() - .5) * 0.005,
-        sway: 0.35 + Math.random() * 0.65,
+        baseRot,
+        sway: 0.35 + Math.random() * 0.6,
+        swayAmp: 9 + Math.random() * 15,
+        flutter: 0.9 + Math.random() * 1.5,
         ph: Math.random() * Math.PI * 2,
         alpha: 0.5 + Math.random() * 0.35
       };
@@ -500,8 +505,14 @@
     function drawBill(b, t){
       const bw = 68 * b.scale, bh = 30 * b.scale;
       ctx.save();
-      ctx.translate(b.x + Math.sin(t * b.sway + b.ph) * 9 * b.scale, b.y);
-      ctx.rotate(b.rot);
+      // pendulum sway: drift side-to-side, tilt back and forth, slight bob,
+      // plus paper flutter (horizontal squeeze) like a falling bill
+      const swayX = Math.sin(t * b.sway + b.ph) * b.swayAmp * b.scale;
+      const bobY = Math.sin(t * b.sway * 0.7 + b.ph * 1.3) * 3.5 * b.scale;
+      const swayR = Math.sin(t * b.sway * 1.25 + b.ph * 1.7) * 0.22;
+      ctx.translate(b.x + swayX, b.y + bobY);
+      ctx.rotate(b.baseRot + swayR);
+      ctx.scale(0.8 + 0.2 * Math.cos(t * b.flutter + b.ph), 1.0);
       ctx.globalAlpha = b.alpha;
       ctx.shadowColor = 'rgba(0,0,0,.38)';
       ctx.shadowBlur = 9 * b.scale;
@@ -549,7 +560,6 @@
         if (!bills.length) make();
         for (const b of bills) {
           b.y += b.vy;
-          b.rot += b.vr;
           if (b.y > h + 70 * b.scale) Object.assign(b, spawn(false));
           drawBill(b, t);
         }
