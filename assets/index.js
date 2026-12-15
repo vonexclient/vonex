@@ -7,9 +7,11 @@
     try { localStorage.setItem('vonex_theme', next); } catch(e) {}
   });
   const seasonGreen = document.getElementById('seasonGreen');
+  const seasonMoney = document.getElementById('seasonMoney');
   const seasonSnow = document.getElementById('seasonSnow');
   function setSeason(s){ document.documentElement.dataset.season = s; try{localStorage.setItem('vonex_season', s);}catch(e){} }
   if (seasonGreen) seasonGreen.addEventListener('click', () => setSeason('summer'));
+  if (seasonMoney) seasonMoney.addEventListener('click', () => { setSeason('money'); if (window.__moneyReset) window.__moneyReset(); });
   if (seasonSnow) seasonSnow.addEventListener('click', () => { setSeason('winter'); if (window.__snowReset) window.__snowReset(); });
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -447,6 +449,106 @@
       } else {
         start = 0;
         gctx.clearRect(0, 0, gw, GH);
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
+  // money mode: vector dollar bills slowly drifting from the top layer
+  (function(){
+    const cv = document.getElementById('moneyCanvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    let w = 0, h = 0, dpr = 1, bills = [];
+    function rr(x, y, bw, bh, r){
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + bw - r, y); ctx.quadraticCurveTo(x + bw, y, x + bw, y + r);
+      ctx.lineTo(x + bw, y + bh - r); ctx.quadraticCurveTo(x + bw, y + bh, x + bw - r, y + bh);
+      ctx.lineTo(x + r, y + bh); ctx.quadraticCurveTo(x, y + bh, x, y + bh - r);
+      ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+    function spawn(initial){
+      const scale = 0.55 + Math.random() * 0.5;
+      return {
+        x: Math.random() * w,
+        y: initial ? Math.random() * h : -70 * scale,
+        scale,
+        vy: 0.16 + Math.random() * 0.26,
+        rot: (Math.random() - .5) * 1.1,
+        vr: (Math.random() - .5) * 0.005,
+        sway: 0.35 + Math.random() * 0.65,
+        ph: Math.random() * Math.PI * 2,
+        alpha: 0.5 + Math.random() * 0.35
+      };
+    }
+    function make(){
+      const n = Math.min(26, Math.max(10, Math.floor(w / 68)));
+      bills = Array.from({length: n}, () => spawn(true));
+    }
+    function resize(){
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = Math.max(1, window.innerWidth);
+      h = Math.max(1, window.innerHeight);
+      cv.width = Math.floor(w * dpr);
+      cv.height = Math.floor(h * dpr);
+      cv.style.width = w + 'px';
+      cv.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      make();
+    }
+    function drawBill(b, t){
+      const bw = 56 * b.scale, bh = 26 * b.scale;
+      ctx.save();
+      ctx.translate(b.x + Math.sin(t * b.sway + b.ph) * 9 * b.scale, b.y);
+      ctx.rotate(b.rot);
+      ctx.globalAlpha = b.alpha;
+      ctx.shadowColor = 'rgba(0,0,0,.38)';
+      ctx.shadowBlur = 9 * b.scale;
+      ctx.shadowOffsetY = 3 * b.scale;
+      rr(-bw / 2, -bh / 2, bw, bh, 2.6 * b.scale);
+      ctx.fillStyle = '#79cf97';
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = 1.1 * b.scale;
+      ctx.strokeStyle = '#2f8f5b';
+      ctx.stroke();
+      rr(-bw / 2 + 2.4 * b.scale, -bh / 2 + 2.4 * b.scale, bw - 4.8 * b.scale, bh - 4.8 * b.scale, 1.3 * b.scale);
+      ctx.lineWidth = .7 * b.scale;
+      ctx.strokeStyle = '#4fae75';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, bh * .33, bh * .36, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(47,143,91,.75)';
+      ctx.lineWidth = 1 * b.scale;
+      ctx.stroke();
+      ctx.fillStyle = '#266d49';
+      ctx.font = '900 ' + Math.round(14 * b.scale) + 'px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('$', 0, 1 * b.scale);
+      ctx.font = '800 ' + Math.round(6 * b.scale) + 'px Arial, sans-serif';
+      ctx.fillText('V', -bw / 2 + 6 * b.scale, -bh / 2 + 6 * b.scale);
+      ctx.fillText('V', bw / 2 - 6 * b.scale, bh / 2 - 6 * b.scale);
+      ctx.restore();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    window.__moneyReset = resize;
+    let t = 0;
+    (function tick(){
+      t += 0.016;
+      ctx.clearRect(0, 0, w, h);
+      if (document.documentElement.dataset.season === 'money') {
+        if (!bills.length) make();
+        for (const b of bills) {
+          b.y += b.vy;
+          b.rot += b.vr;
+          if (b.y > h + 70 * b.scale) Object.assign(b, spawn(false));
+          drawBill(b, t);
+        }
+      } else {
+        bills = [];
       }
       requestAnimationFrame(tick);
     })();
