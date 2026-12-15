@@ -368,7 +368,7 @@
       const n = Math.min(170, Math.max(50, Math.floor(w / 9)));
       flakes = Array.from({length: n}, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        r: 0.4 + Math.random() * 0.7, s: 0.2 + Math.random() * 0.55,
+        r: 0.55 + Math.random() * 0.9, s: 0.2 + Math.random() * 0.55,
         ph: Math.random() * Math.PI * 2, sw: 0.3 + Math.random() * 0.8
       }));
     }
@@ -458,6 +458,8 @@
     const cv = document.getElementById('moneyCanvas');
     if (!cv) return;
     const ctx = cv.getContext('2d');
+    const billImg = new Image();
+    billImg.src = 'assets/dollar.png';
     let w = 0, h = 0, dpr = 1, bills = [];
     function rr(x, y, bw, bh, r){
       ctx.beginPath();
@@ -498,7 +500,7 @@
       make();
     }
     function drawBill(b, t){
-      const bw = 56 * b.scale, bh = 26 * b.scale;
+      const bw = 68 * b.scale, bh = 30 * b.scale;
       ctx.save();
       ctx.translate(b.x + Math.sin(t * b.sway + b.ph) * 9 * b.scale, b.y);
       ctx.rotate(b.rot);
@@ -506,6 +508,12 @@
       ctx.shadowColor = 'rgba(0,0,0,.38)';
       ctx.shadowBlur = 9 * b.scale;
       ctx.shadowOffsetY = 3 * b.scale;
+      if (billImg.complete && billImg.naturalWidth > 0) {
+        const ibh = bw * billImg.naturalHeight / billImg.naturalWidth;
+        ctx.drawImage(billImg, -bw / 2, -ibh / 2, bw, ibh);
+        ctx.restore();
+        return;
+      }
       rr(-bw / 2, -bh / 2, bw, bh, 2.6 * b.scale);
       ctx.fillStyle = '#79cf97';
       ctx.fill();
