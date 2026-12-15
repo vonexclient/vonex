@@ -6,10 +6,10 @@
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('vonex_theme', next); } catch(e) {}
   });
-  const seasonGreen = document.getElementById('seasonGreen');
+  const seasonMoney = document.getElementById('seasonMoney');
   const seasonSnow = document.getElementById('seasonSnow');
   function setSeason(s){ document.documentElement.dataset.season = s; try{localStorage.setItem('vonex_season', s);}catch(e){} }
-  if (seasonGreen) seasonGreen.addEventListener('click', () => setSeason('summer'));
+  if (seasonMoney) seasonMoney.addEventListener('click', () => setSeason('money'));
   if (seasonSnow) seasonSnow.addEventListener('click', () => setSeason('winter'));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }

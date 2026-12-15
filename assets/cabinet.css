@@ -94,8 +94,14 @@
   .season-btn:hover{background:rgba(255,255,255,.12)}
   [data-theme="light"] .season-btn:hover{background:rgba(15,23,42,.08)}
   .season-btn svg{width:22px;height:22px;display:block}
-  [data-season="summer"] #seasonGreen,[data-season="winter"] #seasonSnow{border-color:var(--txt);background:rgba(255,255,255,.14)}
-  [data-theme="light"][data-season="summer"] #seasonGreen,[data-theme="light"][data-season="winter"] #seasonSnow{background:rgba(15,23,42,.10)}
+  [data-season="money"] #seasonMoney,[data-season="winter"] #seasonSnow{border-color:var(--txt);background:rgba(255,255,255,.14)}
+  [data-theme="light"][data-season="money"] #seasonMoney,[data-theme="light"][data-season="winter"] #seasonSnow{background:rgba(15,23,42,.10)}
+  .socials{display:flex;gap:6px;align-items:center;flex:none}
+  .social-link{width:34px;height:34px;display:grid;place-items:center;border-radius:10px}
+  .social-link:hover{background:rgba(255,255,255,.09)}
+  .social-link img{width:21px;height:21px;object-fit:contain;display:block}
+  [data-theme="light"] .social-link:hover{background:rgba(15,23,42,.08)}
+  .season-btn .season-photo{width:25px;height:25px;object-fit:cover;border-radius:6px;display:block}
   #authEmailWrap{display:none}
   #authEmailWrap.show{display:block}
   .cf-turnstile-box{min-height:69px;margin:14px 0 4px;display:flex;justify-content:center;align-items:center}
