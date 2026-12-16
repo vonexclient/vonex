@@ -54,6 +54,12 @@
   .keyform input:focus{border-color:rgba(255,255,255,.45)}
   .cab-msg{min-height:20px;font-size:13px;margin-top:10px}
   .cab-note{color:var(--muted);font-size:13px;margin-top:10px}
+  .admin-title{font-size:20px;margin:34px 0 14px}
+  .admin-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:rgba(0,0,0,.25)}
+  .admin-row .who{font-weight:800;font-size:14px}
+  .admin-row .meta{color:var(--muted);font-size:12px}
+  .admin-row .badge-revoked{color:#ff9a9a;font-weight:800;font-size:12px}
+  .admin-row .sp{flex:1}
   .cab-msg.err{color:#ff9a9a}
   .cab-msg.ok{color:#9fd6a8}
   .cab-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}

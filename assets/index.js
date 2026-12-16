@@ -115,7 +115,7 @@
     hwid_required: 'Не удалось определить устройство'
   };
   function ghUser(d){
-    return { login: d.login, email: d.email || '', uid: String(d.uid), hwid: d.hwid || '', key: d.last_key || '', expiry: d.sub_until || 0 };
+    return { login: d.login, email: d.email || '', uid: String(d.uid), hwid: d.hwid || '', key: d.last_key || '', expiry: d.sub_until || 0, admin: !!d.admin, revoked: !!d.revoked };
   }
   async function directWorkerAuth(action, payload){
     if (action === 'logout') {
@@ -130,7 +130,9 @@
       'activate': ['/activate', { token: currentToken, key: payload.key, hwid: (currentUser && currentUser.hwid) || '' }],
       'reset-password': ['/reset-password', { login: payload.login, code: payload.code, password: payload.pass, turnstile: payload.turnstile }],
       'change-password': ['/change-password', { token: currentToken, currentPassword: payload.currentPassword, newPassword: payload.newPassword }],
-      'reset-hwid': ['/reset-hwid', { token: currentToken, password: payload.password, hwid: payload.hwid }]
+      'reset-hwid': ['/reset-hwid', { token: currentToken, password: payload.password, hwid: payload.hwid }],
+      'admin-users': ['/admin/users', { token: currentToken }],
+      'admin-action': ['/admin/action', { token: currentToken, action: payload.action, uid: payload.uid, days: payload.days }]
     };
     const r = routes[action];
     if (!r) { const e = new Error('Неизвестное действие'); e.server = true; throw e; }
@@ -142,6 +144,8 @@
       e.server = true; throw e;
     }
     if (action === 'reset-password') return { ok: true };
+    if (action === 'admin-users') return { ok: true, users: data.users || [] };
+    if (action === 'admin-action') return { ok: true, user: data.user ? ghUser(data.user) : null };
     if (data.token) {
       currentToken = data.token;
       try { localStorage.setItem('vonex_token', data.token); } catch(e) {}
@@ -217,6 +221,12 @@
     $('cabHwid').textContent = currentUser.hwid || '—';
     $('cabKey').textContent = currentUser.key || '—';
     updateSub();
+    const ap = $('adminPanel');
+    if (ap) {
+      const showAdmin = !!currentUser.admin;
+      ap.classList.toggle('hidden', !showAdmin);
+      if (showAdmin && !adminLoaded) { adminLoaded = true; loadAdminUsers(); }
+    }
   }
   function setSession(user, token){
     currentUser = user;
@@ -227,7 +237,87 @@
     setCookie('vonex_login', user.login, 30);
     renderSession();
   }
+
+  // ---------- admin panel (owner account only; server enforces) ----------
+  let adminLoaded = false;
+  let adminCache = [];
+  function adminMsg(text, ok) {
+    const m = $('adminMsg');
+    if (!m) return;
+    m.textContent = text || '';
+    m.className = 'cab-msg ' + (ok ? 'ok' : 'err');
+  }
+  async function loadAdminUsers() {
+    try {
+      const r = await authCall('admin-users', {});
+      adminCache = r.users || [];
+      renderAdminUsers();
+    } catch(e) { adminMsg(e.message || 'Ошибка загрузки', false); }
+  }
+  function renderAdminUsers() {
+    const box = $('adminUsers');
+    if (!box) return;
+    box.textContent = '';
+    const q = (($('adminSearch') && $('adminSearch').value) || '').trim().toLowerCase();
+    for (const u of adminCache) {
+      if (q && !(String(u.login || '').toLowerCase().includes(q) || String(u.uid).includes(q))) continue;
+      const row = document.createElement('div');
+      row.className = 'admin-row';
+      const who = document.createElement('span');
+      who.className = 'who';
+      who.textContent = u.login;
+      const meta = document.createElement('span');
+      meta.className = 'meta';
+      meta.textContent = 'UID ' + u.uid + ' · подписка до ' + (u.sub_until ? fmtDateTime(u.sub_until) : '—');
+      row.appendChild(who);
+      row.appendChild(meta);
+      if (u.revoked) {
+        const badge = document.createElement('span');
+        badge.className = 'badge-revoked';
+        badge.textContent = 'ОТЗВАН';
+        row.appendChild(badge);
+      }
+      const sp = document.createElement('span');
+      sp.className = 'sp';
+      row.appendChild(sp);
+      const isSelf = String(u.uid) === String(currentUser && currentUser.uid);
+      const mkBtn = (label, action, confirmText) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-ghost btn-sm';
+        b.textContent = label;
+        b.addEventListener('click', async () => {
+          if (confirmText && !confirm(confirmText)) return;
+          try {
+            await authCall('admin-action', { action, uid: u.uid, days: 30 });
+            adminMsg('Готово: ' + label + ' — ' + u.login, true);
+            loadAdminUsers();
+          } catch(e) { adminMsg(e.message || 'Ошибка', false); }
+        });
+        row.appendChild(b);
+      };
+      mkBtn('+30 дней', 'extend');
+      if (!isSelf) {
+        mkBtn('Сброс HWID', 'reset-hwid');
+        mkBtn('Снять подписку', 'expire', 'Снять подписку у ' + u.login + '?');
+        if (u.revoked) mkBtn('Вернуть доступ', 'unrevoke');
+        else mkBtn('Отозвать лоадер', 'revoke', 'Отозвать доступ у ' + u.login + '? Лоадер удалит себя при следующем запуске.');
+      }
+      box.appendChild(row);
+    }
+    if (!box.childNodes.length) {
+      const none = document.createElement('div');
+      none.className = 'meta';
+      none.textContent = 'Никого не найдено';
+      box.appendChild(none);
+    }
+  }
+  const adminSearchEl = $('adminSearch');
+  if (adminSearchEl) adminSearchEl.addEventListener('input', renderAdminUsers);
+  const adminRefreshEl = $('adminRefresh');
+  if (adminRefreshEl) adminRefreshEl.addEventListener('click', loadAdminUsers);
   function clearSession(){
+    adminLoaded = false;
     currentUser = null;
     currentToken = '';
     try { localStorage.removeItem('vonex_token'); } catch(e) {}
