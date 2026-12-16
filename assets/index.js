@@ -347,6 +347,21 @@
   if (cabActBtn) cabActBtn.addEventListener('click', activateFromCabinet);
   const cabKeyInp = $('cabKeyInput');
   if (cabKeyInp) cabKeyInp.addEventListener('keydown', e => { if (e.key === 'Enter') activateFromCabinet(); });
+  // loader download: backend serves the exe only with an active subscription
+  function bindLoaderDownload(id, arch) {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      if (!currentToken || !currentUser || !(currentUser.expiry > nowSec())) {
+        cabError('Скачивание доступно только с активной подпиской. Активируйте ключ.');
+        return;
+      }
+      window.location.href = WORKER_BASE + '/download-loader?arch=' + arch + '&token=' + encodeURIComponent(currentToken);
+    });
+  }
+  bindLoaderDownload('dl64', '64');
+  bindLoaderDownload('dl32', '32');
   const logoutB = $('logoutBtn');
   if (logoutB) logoutB.addEventListener('click', async () => {
     try { await authCall('logout', { token: currentToken }); } catch(e) {}
