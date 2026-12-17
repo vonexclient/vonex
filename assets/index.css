@@ -63,6 +63,7 @@
   [data-season="winter"] #snowGround{display:block}
   [data-season="winter"] body{padding-bottom:44px}
   .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .ver-title{font-size:20px;font-weight:800;margin:36px 0 14px}
   .price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center}
   .price.hot{border-color:var(--line);box-shadow:none}
   .price .days{font-size:12px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}

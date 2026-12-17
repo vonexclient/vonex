@@ -62,7 +62,7 @@
   const KEY_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   function normalizeKey(s){ return (s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function keyDays(norm){
-    if (!norm || norm.length !== 16 || !norm.startsWith('VNX1')) return 0;
+    if (!norm || norm.length !== 16 || !(norm.startsWith('VNX1') || norm.startsWith('VNX2') || norm.startsWith('VNX3'))) return 0;
     const payload = norm.slice(4, 15);
     const days = { '1': 30, '3': 90, 'Y': 365, 'L': 3650 }[payload[0]] || 0;
     if (!days) return 0;
@@ -115,7 +115,7 @@
     hwid_required: 'Не удалось определить устройство'
   };
   function ghUser(d){
-    return { login: d.login, email: d.email || '', uid: String(d.uid), hwid: d.hwid || '', key: d.last_key || '', expiry: d.sub_until || 0, admin: !!d.admin, revoked: !!d.revoked };
+    return { login: d.login, email: d.email || '', uid: String(d.uid), hwid: d.hwid || '', key: d.last_key || '', expiry: d.sub_until || 0, expiry1122: d.sub_1122 || 0, expiry263: d.sub_263 || 0, admin: !!d.admin, revoked: !!d.revoked };
   }
   async function directWorkerAuth(action, payload){
     if (action === 'logout') {
@@ -141,7 +141,7 @@
     try { data = await res.json(); } catch(e) {}
     if (!data || !data.ok) {
       const e = new Error(GH_ERRORS[data && data.error] || (data && data.error) || 'Ошибка сервера');
-      e.server = true; throw e;
+      e.server = true; e.code = data && data.error; throw e;
     }
     if (action === 'reset-password') return { ok: true };
     if (action === 'admin-users') return { ok: true, users: data.users || [] };
@@ -203,6 +203,10 @@
     if (!currentUser || !$('cabExpires')) return;
     $('cabExpires').textContent = currentUser.expiry ? fmtDateTime(currentUser.expiry) : '—';
     $('cabLeft').textContent = fmtLeft(currentUser.expiry);
+    const e1122 = $('cabExpires1122');
+    if (e1122) e1122.textContent = currentUser.expiry1122 ? fmtDateTime(currentUser.expiry1122) : '—';
+    const e263 = $('cabExpires263');
+    if (e263) e263.textContent = currentUser.expiry263 ? fmtDateTime(currentUser.expiry263) : '—';
   }
   function renderSession(){
     const cab = $('cabinet');
@@ -330,11 +334,22 @@
   setInterval(updateSub, 20000);
 
   async function initSession(){
+    if (!currentToken) { renderSession(); return; }
     try {
       const d = await authCall('me', {});
       setSession(d.user, null);
     } catch(e) {
-      clearSession();
+      // only an explicit bad_token ends the session; transient failures
+      // (Render cold start, network, deploy) must not wipe the stored token
+      if (e && e.code === 'bad_token') { clearSession(); return; }
+      try {
+        await new Promise(r => setTimeout(r, 2000));
+        const d = await authCall('me', {});
+        setSession(d.user, null);
+      } catch(e2) {
+        if (e2 && e2.code === 'bad_token') clearSession();
+        else renderSession();
+      }
     }
   }
 
@@ -452,6 +467,21 @@
   }
   bindLoaderDownload('dl64', '64');
   bindLoaderDownload('dl32', '32');
+  // version-gated loader download (backend checks that version's subscription)
+  function bindVersionDownload(id, ver) {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const exp = ver === '1122' ? (currentUser && currentUser.expiry1122) : (currentUser && currentUser.expiry263);
+      if (!currentToken || !currentUser || !(exp > nowSec())) {
+        cabError('Скачивание доступно только с активной подпиской на эту версию. Активируйте ключ.');
+        return;
+      }
+      window.location.href = WORKER_BASE + '/download-loader?arch=64&ver=' + ver + '&token=' + encodeURIComponent(currentToken);
+    });
+  }
+  bindVersionDownload('dl1122', '1122');
   const logoutB = $('logoutBtn');
   if (logoutB) logoutB.addEventListener('click', async () => {
     try { await authCall('logout', { token: currentToken }); } catch(e) {}
