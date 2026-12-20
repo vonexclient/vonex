@@ -109,6 +109,8 @@
     banned: 'Аккаунт заблокирован администратором',
     ip_banned: 'Доступ с этого IP заблокирован',
     revoked: 'Аккаунт заблокирован администратором',
+    tg_not_linked: 'Аккаунт не привязан к Telegram. Откройте бота и привяжите аккаунт командой /tg ЛОГИН ПАРОЛЬ.',
+    tg_send_failed: 'Не удалось отправить код в Telegram. Попробуйте позже.',
     hwid_reset_paid: 'Сброс HWID платный — нужен ключ с FunPay',
     bad_hwid: 'Некорректный HWID: нужны 64 hex-символа',
     hwid_mismatch: 'HWID не совпадает с устройством регистрации',
@@ -135,6 +137,7 @@
       'activate': ['/activate', { token: currentToken, key: payload.key, hwid: (currentUser && currentUser.hwid) || '' }],
       'reset-password': ['/reset-password', { login: payload.login, code: payload.code, password: payload.pass, turnstile: payload.turnstile }],
       'change-password': ['/change-password', { token: currentToken, currentPassword: payload.currentPassword, newPassword: payload.newPassword }],
+      'tg-request-reset': ['/tg-request-reset', { login: payload.login, turnstile: payload.turnstile }],
       'reset-hwid': ['/reset-hwid', { token: currentToken, password: payload.password, hwid: payload.hwid }],
       'reset-hwid-paid': ['/reset-hwid-paid', { token: currentToken, password: payload.password, newHwid: payload.newHwid, key: payload.key }],
       'admin-users': ['/admin/users', { token: currentToken }],
@@ -735,13 +738,40 @@
     if (box.classList.contains('show')) { $('resetLogin').value = $('authLogin').value; $('resetCode').focus(); }
   });
   const resetSubmitBtn = $('resetSubmit');
+  const resetGetCodeBtn = $('resetGetCode');
+  const resetMsg = $('resetMsg');
+  function setResetMsg(text, ok) {
+    if (!resetMsg) return;
+    resetMsg.textContent = text || '';
+    resetMsg.className = 'auth-msg ' + (ok ? 'ok' : (text ? 'err' : ''));
+  }
+  if (resetGetCodeBtn) resetGetCodeBtn.addEventListener('click', async () => {
+    const login = ($('resetLogin').value || '').trim();
+    if (login.length < 3) { setResetMsg('Введите логин', false); return; }
+    const turnstile = turnstileToken();
+    if (!turnstile) { renderTurnstile(); executeTurnstile(); return setResetMsg('Подтвердите, что вы не робот, и нажмите ещё раз', false); }
+    resetGetCodeBtn.disabled = true;
+    setResetMsg('Отправляем код в Telegram...', true);
+    try {
+      await authCall('tg-request-reset', { login, turnstile });
+      resetTurnstile();
+      setResetMsg('Если аккаунт привязан к Telegram, код отправлен в бота. Проверьте личные сообщения.', true);
+    } catch(e) {
+      resetTurnstile();
+      if (e.code === 'banned' || e.code === 'ip_banned') showBannedUser(e.code);
+      else setResetMsg(e.message || 'Ошибка', false);
+    } finally {
+      resetGetCodeBtn.disabled = false;
+    }
+  });
   if (resetSubmitBtn) resetSubmitBtn.addEventListener('click', async () => {
     const turnstile = turnstileToken();
-    if (!turnstile) { renderTurnstile(); executeTurnstile(); return authError('Пройдите проверку «я не робот» ниже и нажмите ещё раз'); }
+    if (!turnstile) { renderTurnstile(); executeTurnstile(); return authError('Подтвердите, что вы не робот, и нажмите ещё раз'); }
     try {
       await authCall('reset-password', { login: $('resetLogin').value.trim(), code: $('resetCode').value.trim(), pass: $('resetPass').value, turnstile });
       resetTurnstile();
       $('resetBox').classList.remove('show');
+      setResetMsg('', true);
       authMsg.textContent = 'Пароль изменён. Теперь войдите с новым паролем.';
       authMsg.className = 'auth-msg ok';
     } catch(e) { resetTurnstile(); if (e.code === 'banned' || e.code === 'ip_banned') showBannedUser(e.code); else authError(e.message || 'Ошибка'); }

@@ -196,14 +196,42 @@
     if (box.classList.contains('show')) { $('resetLogin').value = $('authLogin').value; $('resetCode').focus(); }
   });
   const resetSubmitBtn = $('resetSubmit');
+  const resetGetCodeBtn = $('resetGetCode');
+  const resetMsg = $('resetMsg');
+  function setResetMsg(text, ok) {
+    if (!resetMsg) return;
+    resetMsg.textContent = text || '';
+    resetMsg.className = 'auth-msg ' + (ok ? 'ok' : (text ? 'err' : ''));
+  }
+  if (resetGetCodeBtn) resetGetCodeBtn.addEventListener('click', async () => {
+    const login = ($('resetLogin').value || '').trim();
+    if (login.length < 3) { setResetMsg('Введите логин', false); return; }
+    const turnstile = turnstileToken();
+    if (!turnstile) { renderTurnstile(); executeTurnstile(); return setResetMsg('Подтвердите, что вы не робот, и нажмите ещё раз', false); }
+    resetGetCodeBtn.disabled = true;
+    setResetMsg('Отправляем код в Telegram...', true);
+    try {
+      await workerPost('/tg-request-reset', { login, turnstile });
+      resetTurnstile();
+      setResetMsg('Если аккаунт привязан к Telegram, код отправлен в бота. Проверьте личные сообщения.', true);
+    } catch(e) {
+      resetTurnstile();
+      if (e.code === 'banned' || e.code === 'ip_banned') showBannedUser(e.code);
+      else setResetMsg(e.message || 'Ошибка', false);
+    } finally {
+      resetGetCodeBtn.disabled = false;
+    }
+  });
   if (resetSubmitBtn) resetSubmitBtn.addEventListener('click', async () => {
     const turnstile = turnstileToken();
-    if (!turnstile) { renderTurnstile(); executeTurnstile(); return authError('Пройдите проверку «я не робот» ниже и нажмите ещё раз'); }
+    if (!turnstile) { renderTurnstile(); executeTurnstile(); return authError('Подтвердите, что вы не робот, и нажмите ещё раз'); }
     try {
-      await workerPost('/reset-password', { login: $('resetLogin').value.trim(), code: $('resetCode').value.trim(), password: $('resetPass').value, turnstile });
+      await workerPost('/reset-password', { login: $('resetLogin').value.trim(), code: $('resetCode').value.trim(), pass: $('resetPass').value, turnstile });
       resetTurnstile();
       $('resetBox').classList.remove('show');
-      authOk('Пароль изменён. Теперь войдите с новым паролем.');
+      setResetMsg('', true);
+      authMsg.textContent = 'Пароль изменён. Теперь войдите с новым паролем.';
+      authMsg.className = 'auth-msg ok';
     } catch(e) { resetTurnstile(); if (e.code === 'banned' || e.code === 'ip_banned') showBannedUser(e.code); else authError(e.message || 'Ошибка'); }
   });
   document.querySelectorAll('#resetBox input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter' && resetSubmitBtn) resetSubmitBtn.click(); }));

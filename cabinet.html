@@ -186,9 +186,14 @@
     <button class="auth-link" id="forgotLink" type="button">Забыли пароль?</button>
     <div id="resetBox">
       <input id="resetLogin" placeholder="Логин" autocomplete="username">
-      <input id="resetCode" placeholder="Код от поддержки (6 цифр)" inputmode="numeric" autocomplete="one-time-code">
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn-ghost" id="resetGetCode" type="button" style="white-space:nowrap">Получить код в Telegram</button>
+      </div>
+      <div class="auth-msg" id="resetMsg" style="margin-top:-2px"></div>
+      <input id="resetCode" placeholder="Код из Telegram (6 цифр)" inputmode="numeric" autocomplete="one-time-code">
       <input id="resetPass" type="password" placeholder="Новый пароль" autocomplete="new-password">
       <button class="btn btn-white" id="resetSubmit" type="button">Сбросить пароль</button>
+      <p style="margin-top:10px;font-size:12px;color:#b8bcc8;line-height:1.5">Код приходит в Telegram-бота после привязки аккаунта. Откройте <a href="https://t.me/vonexclient_bot" target="_blank" rel="noopener" style="color:#c4a7ff;text-decoration:underline">@vonexclient_bot</a>, подпишитесь на <a href="https://t.me/vonexclient" target="_blank" rel="noopener" style="color:#c4a7ff;text-decoration:underline">@vonexclient</a> и привяжите аккаунт командой <span style="color:#e7e7ea">/tg ЛОГИН ПАРОЛЬ</span>.</p>
     </div>
   </div>
 </div>
