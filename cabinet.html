@@ -148,6 +148,7 @@
         <a href="faq.html">FAQ</a>
         <a href="rules.html">Правила</a>
         <a href="terms.html">Условия эксплуатации</a>
+        <a class="foot-big" href="agreement.html">Пользовательское соглашение</a>
       </div>
       <div>
         <h4>Поддержка</h4>
@@ -200,6 +201,15 @@
       <button class="btn btn-ghost" id="banCancel" type="button" style="flex:1;justify-content:center">Отмена</button>
       <button class="btn btn-white" id="banConfirm" type="button" style="flex:1;justify-content:center;background:#e5484d;color:#fff">Забанить</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="bannedModal" style="z-index:130">
+  <div class="auth-card" style="text-align:center">
+    <div class="banned-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></div>
+    <h3>Доступ заблокирован</h3>
+    <p class="auth-sub" id="bannedText">Ваш аккаунт заблокирован за нарушение правил проекта.<br>Причина блокировки не разглашается.</p>
+    <button class="btn btn-white" id="bannedClose" type="button" style="width:100%;justify-content:center">Понятно</button>
   </div>
 </div>
 <script src="assets/cabinet.js"></script>

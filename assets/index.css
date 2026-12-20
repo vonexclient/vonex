@@ -314,3 +314,7 @@
     .login-panel{border-radius:0 0 42px 42px;padding:110px 22px 54px}
     .login-art{min-height:420px}
   }
+
+  .banned-icon{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.5);color:#f87171;display:grid;place-items:center}
+  .banned-icon svg{width:34px;height:34px}
+  .foot-big{font-size:15px!important;font-weight:800!important;color:var(--txt)!important}

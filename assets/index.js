@@ -369,6 +369,23 @@
     authMsg.textContent = ''; authMsg.className = 'auth-msg';
   }
   function authError(t){ authMsg.textContent = t; authMsg.className = 'auth-msg err'; }
+  function showBannedUser(code){
+    const m = $('bannedModal');
+    if (!m) { authError('Доступ заблокирован за нарушение правил. Причина блокировки не разглашается.'); return; }
+    $('bannedText').innerHTML = code === 'ip_banned'
+      ? 'Доступ с вашего IP-адреса заблокирован за нарушение правил проекта.<br>Причина блокировки не разглашается.'
+      : 'Ваш аккаунт заблокирован за нарушение правил проекта.<br>Причина блокировки не разглашается.';
+    m.classList.add('open');
+  }
+  (function wireBannedModal(){
+    const m = $('bannedModal');
+    if (!m) return;
+    const close = () => m.classList.remove('open');
+    const b = $('bannedClose');
+    if (b) b.addEventListener('click', close);
+    m.addEventListener('click', e => { if (e.target === m) close(); });
+  })();
+
   let tsWidgetId = null;
   let tsToken = '';
   function turnstileToken(){
@@ -415,7 +432,7 @@
       setTimeout(() => { window.location.href = 'cabinet.html'; }, 50);
     } catch(e) {
       resetTurnstile();
-      authError(e.message || 'Ошибка');
+      if (e.code === 'banned' || e.code === 'ip_banned') showBannedUser(e.code); else authError(e.message || 'Ошибка');
     }
   }
   function openAuth(mode){
@@ -724,7 +741,7 @@
       $('resetBox').classList.remove('show');
       authMsg.textContent = 'Пароль изменён. Теперь войдите с новым паролем.';
       authMsg.className = 'auth-msg ok';
-    } catch(e) { resetTurnstile(); authError(e.message || 'Ошибка'); }
+    } catch(e) { resetTurnstile(); if (e.code === 'banned' || e.code === 'ip_banned') showBannedUser(e.code); else authError(e.message || 'Ошибка'); }
   });
   document.querySelectorAll('#resetBox input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter' && resetSubmitBtn) resetSubmitBtn.click(); }));
   (function(){ const saved = getCookie('vonex_login'); if (saved && !$('authLogin').value) $('authLogin').value = saved; })();
