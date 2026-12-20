@@ -458,7 +458,7 @@
     if (!el) return;
     el.addEventListener('click', (ev) => {
       ev.preventDefault();
-      if (!currentToken || !currentUser || !(currentUser.expiry > nowSec())) {
+      if (!currentToken || !currentUser || !((currentUser.expiry || 0) > nowSec() || (currentUser.expiry1122 || 0) > nowSec() || (currentUser.expiry263 || 0) > nowSec())) {
         cabError('Скачивание доступно только с активной подпиской. Активируйте ключ.');
         return;
       }
