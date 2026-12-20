@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="assets/theme-init.js"></script>
+<title>VONEX — Войти</title>
+<meta name="description" content="Вход в аккаунт VONEX: личный кабинет, активация ключа и скачивание лоадера.">
+<link rel="icon" href="vico.ico">
+<link rel="stylesheet" href="assets/index.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+  .login-box #resetBox input{width:100%;height:54px;border-radius:16px;background:#fff;border:1px solid rgba(15,23,42,.14);color:#101623;padding:0 46px;font-size:15px;outline:none;font-family:inherit;box-shadow:0 4px 16px rgba(15,23,42,.05);margin-bottom:12px}
+  .login-box #resetBox input:focus{border-color:rgba(20,25,38,.35);box-shadow:0 0 0 3px rgba(20,25,38,.12)}
+  .login-box .auth-tabs{background:rgba(15,23,42,.06);border-color:rgba(15,23,42,.12)}
+  .login-box .auth-tabs button{color:#55657d}
+  .login-box .auth-tabs button.active{background:#141926;color:#fff}
+</style>
+</head>
+<body class="login-page">
+<div class="login-layout">
+  <aside class="login-panel">
+    <a class="login-back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>На главную</a>
+    <div class="login-box">
+      <img class="l-logo" src="assets/logo.png" alt="VONEX">
+      <h1 id="authTitle">Войти</h1>
+      <p class="l-sub" id="authSub">Войдите в аккаунт <b>VONEX</b> и продолжайте с того места, где остановились.</p>
+      <div class="auth-tabs">
+        <button id="tabLogin" class="active" type="button">Вход</button>
+        <button id="tabRegister" type="button">Регистрация</button>
+      </div>
+      <div class="login-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <input id="authLogin" placeholder="Никнейм или почта" autocomplete="username">
+      </div>
+      <div id="authEmailWrap">
+        <div class="login-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+          <input id="authEmail" placeholder="Email" autocomplete="email">
+        </div>
+      </div>
+      <div class="login-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <input id="authPass" type="password" placeholder="Пароль" autocomplete="current-password">
+        <button class="eye" id="passEye" type="button" aria-label="Показать пароль"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <div class="login-forgot"><button id="forgotLink" type="button">Вы забыли пароль?</button></div>
+      <div id="turnstileBox" class="cf-turnstile-box"></div>
+      <div class="auth-msg" id="authMsg"></div>
+      <button class="btn login-submit" id="authSubmit" type="button"><span id="authSubmitText">Войти</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div id="resetBox">
+        <input id="resetLogin" placeholder="Логин" autocomplete="username">
+        <input id="resetCode" placeholder="Код от поддержки (6 цифр)" inputmode="numeric" autocomplete="one-time-code">
+        <input id="resetPass" type="password" placeholder="Новый пароль" autocomplete="new-password">
+        <button class="btn login-submit" id="resetSubmit" type="button">Сбросить пароль</button>
+      </div>
+      <p class="login-alt" id="loginAlt">Нет аккаунта? <button id="goRegister" type="button">Зарегистрироваться</button></p>
+    </div>
+  </aside>
+  <div class="login-art" aria-hidden="true">
+    <img class="bg" src="assets/hero-bg.jpg" alt="">
+    <div class="shade"></div>
+    <div class="login-art-content">
+      <img class="big-logo" src="assets/logo.png" alt="">
+      <h2>VO<span class="grad">NEX</span></h2>
+      <div class="slogan">Твой шанс на победу</div>
+      <div class="login-art-feats">
+        <div class="af"><span class="aico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span>Высокая производительность</div>
+        <div class="af"><span class="aico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Надёжная защита</div>
+        <div class="af"><span class="aico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Гибкая настройка</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/login.js"></script>
+</body>
+</html>

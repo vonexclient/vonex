@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="assets/theme-init.js"></script>
+<title>VONEX — Статус сервисов</title>
+<meta name="description" content="Живой статус серверов VONEX: backend API, авторизация, скачивание лоадера и payload клиента.">
+<link rel="icon" href="vico.ico">
+<link rel="stylesheet" href="assets/index.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <nav class="nav-links nav-left" aria-label="Навигация">
+      <a class="nav-link" href="index.html">Главная</a>
+      <a class="nav-link" href="tariffs.html">Тарифы</a>
+      <a class="nav-link hide-m" href="support.html">Поддержка</a>
+    </nav>
+    <div class="nav-center">
+      <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="VONEX"><span class="word">VONEX</span></a>
+    </div>
+    <div class="nav-right">
+      <button class="season-btn hide-m" id="seasonMoney" type="button" aria-label="Денежный режим"><img class="season-photo" src="assets/dollar.png" alt="" width="25" height="25"></button>
+      <button class="season-btn hide-m" id="seasonSnow" type="button" aria-label="Снежный режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8v18.4"/><path d="M4 7.4l16 9.2M20 7.4L4 16.6"/><path d="M9.4 5L12 7.3 14.6 5M9.4 19L12 16.7 14.6 19"/><path d="M5.8 12.9L8.6 13.5l.8-2.7M18.2 11.1l-2.8-.6-.8 2.7"/></svg></button>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Тема">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.2A8.6 8.6 0 1 1 9.8 3.4a6.8 6.8 0 0 0 10.8 10.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm" id="authBtn" href="login.html">Войти</a>
+      <a class="buy-pill" href="tariffs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>Купить</a>
+    </div>
+  </div>
+</header>
+<section class="wrap page-hero" style="padding-bottom:24px">
+  <h1>Статус <span class="grad">сервисов</span></h1>
+  <p>Живые проверки доступности бэкенда и связанных сервисов. Обновляется автоматически каждые 30 секунд.</p>
+</section>
+<section class="wrap" style="padding-top:26px">
+  <div class="status-grid" id="statusGrid">
+    <div class="feat-card status-card"><div class="srow"><h3>Backend API</h3><span class="status-pill wait" data-pill="api">Проверка…</span></div><div class="smeta" data-meta="api">vonex-backend.onrender.com</div></div>
+    <div class="feat-card status-card"><div class="srow"><h3>Авторизация и ключи</h3><span class="status-pill wait" data-pill="auth">Проверка…</span></div><div class="smeta" data-meta="auth">POST /me · /site-login</div></div>
+    <div class="feat-card status-card"><div class="srow"><h3>Скачивание лоадера</h3><span class="status-pill wait" data-pill="dl">Проверка…</span></div><div class="smeta" data-meta="dl">GET /download-loader</div></div>
+    <div class="feat-card status-card"><div class="srow"><h3>Payload клиента</h3><span class="status-pill wait" data-pill="payload">Проверка…</span></div><div class="smeta" data-meta="payload">POST /get-client</div></div>
+  </div>
+  <div class="status-actions">
+    <button class="btn btn-white" type="button" id="statusRefresh">Проверить снова</button>
+    <p style="color:var(--muted2);font-size:13px;margin-top:16px" id="statusUpdated">—</p>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-logo" href="index.html"><img src="assets/logo.png" alt="">VONEX</a>
+        <p class="foot-about">Приватный Minecraft-клиент для 1.21.4 и 1.12.2: точная ротация, удобный GUI и лоадер, который всё делает сам.</p>
+        <div class="foot-socials">
+          <a class="social-link" href="https://discord.gg/Hq7HhcjBK" target="_blank" rel="noopener" aria-label="Discord"><img src="assets/discord.png" alt="Discord" width="19" height="19"></a>
+          <a class="social-link" href="https://t.me/vonexclient" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/telegram.png" alt="Telegram" width="19" height="19"></a>
+        </div>
+      </div>
+      <div>
+        <h4>Навигация</h4>
+        <a href="index.html">Главная</a>
+        <a href="tariffs.html">Тарифы</a>
+        <a href="cabinet.html">Кабинет</a>
+        <a href="login.html">Вход</a>
+      </div>
+      <div>
+        <h4>Информация</h4>
+        <a href="faq.html">FAQ</a>
+        <a href="rules.html">Правила</a>
+        <a href="terms.html">Условия эксплуатации</a>
+      </div>
+      <div>
+        <h4>Поддержка</h4>
+        <a href="support.html">Поддержка</a>
+        <a href="status.html">Статус сервисов</a>
+        <a href="https://t.me/vonexclient" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://discord.gg/Hq7HhcjBK" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> VONEX</span>
+      <span>Minecraft 1.21.4 · 1.12.2</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var BASE = 'https://vonex-backend.onrender.com';
+  function setPill(key, state, text, meta){
+    var p = document.querySelector('[data-pill="' + key + '"]');
+    var m = document.querySelector('[data-meta="' + key + '"]');
+    if (p) { p.className = 'status-pill ' + state; p.textContent = text; }
+    if (m && meta) m.innerHTML = meta;
+  }
+  async function probe(path, init, expectStatuses){
+    var t0 = performance.now();
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 15000);
+    try {
+      var res = await fetch(BASE + path, Object.assign({}, init || {}, { signal: ctrl.signal, cache: 'no-store' }));
+      clearTimeout(timer);
+      var ms = Math.round(performance.now() - t0);
+      return { ok: expectStatuses.indexOf(res.status) >= 0, ms: ms, status: res.status };
+    } catch(e) {
+      clearTimeout(timer);
+      return { ok: false, ms: Math.round(performance.now() - t0), status: 0 };
+    }
+  }
+  async function run(){
+    var checks = [
+      ['api', probe('/', null, [200]), 'REST · GET /'],
+      ['auth', probe('/me', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ token: '' }) }, [401]), 'POST /me'],
+      ['dl', probe('/download-loader?token=&arch=64', null, [401]), 'GET /download-loader'],
+      ['payload', probe('/get-client', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ token: '', hwid: 'status-check' }) }, [401]), 'POST /get-client']
+    ];
+    await Promise.all(checks.map(function(c){
+      return c[1].then(function(r){
+        if (r.ok) setPill(c[0], 'up', 'Работает · ' + r.ms + ' мс', c[2] + ' · HTTP ' + r.status + ' · ' + r.ms + ' мс');
+        else setPill(c[0], 'down', 'Недоступен', c[2] + ' · ' + (r.status ? ('HTTP ' + r.status) : 'нет ответа') + ' · ' + r.ms + ' мс');
+      });
+    }));
+    var el = document.getElementById('statusUpdated');
+    if (el) el.textContent = 'Последняя проверка: ' + new Date().toLocaleTimeString('ru-RU');
+  }
+  var btn = document.getElementById('statusRefresh');
+  if (btn) btn.addEventListener('click', run);
+  run();
+  setInterval(run, 30000);
+})();
+</script>
+</body>
+</html>

@@ -6,12 +6,12 @@
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.classList.add('theme-transition');
     root.dataset.theme = next;
-    try { localStorage.setItem('vonex_theme', next); } catch(e) {}
+    try { localStorage.setItem('vonex_theme', next); setCookie('vonex_theme', next, 365); } catch(e) {}
     setTimeout(() => root.classList.remove('theme-transition'), 550);
   });
   const seasonMoney = document.getElementById('seasonMoney');
   const seasonSnow = document.getElementById('seasonSnow');
-  function setSeason(s){ document.documentElement.dataset.season = s; try{localStorage.setItem('vonex_season', s);}catch(e){} }
+  function setSeason(s){ document.documentElement.dataset.season = s; try{localStorage.setItem('vonex_season', s); setCookie('vonex_season', s, 365);}catch(e){} }
   if (seasonMoney) seasonMoney.addEventListener('click', () => setSeason('money'));
   if (seasonSnow) seasonSnow.addEventListener('click', () => setSeason('winter'));
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -119,7 +119,7 @@
   }
   async function directWorkerAuth(action, payload){
     if (action === 'logout') {
-      try { localStorage.removeItem('vonex_token'); } catch(e) {}
+      try { localStorage.removeItem('vonex_token'); eraseCookie('vonex_token'); } catch(e) {}
       currentToken = '';
       return { ok: true };
     }
@@ -148,7 +148,7 @@
     if (action === 'admin-action') return { ok: true, user: data.user ? ghUser(data.user) : null };
     if (data.token) {
       currentToken = data.token;
-      try { localStorage.setItem('vonex_token', data.token); } catch(e) {}
+      try { localStorage.setItem('vonex_token', data.token); setCookie('vonex_token', data.token, 7); } catch(e) {}
     }
     return { ok: true, user: ghUser(data), token: data.token };
   }
@@ -179,7 +179,7 @@
   // ---------- session / cabinet ----------
   let currentUser = null;
   let currentToken = '';
-  try { if (IS_GH) currentToken = localStorage.getItem('vonex_token') || ''; } catch(e) {}
+  try { if (IS_GH) currentToken = localStorage.getItem('vonex_token') || getCookie('vonex_token') || ''; } catch(e) {}
   const authModal = $('authModal'), authBtn = $('authBtn'), authMsg = $('authMsg'), heroCta = $('heroCta');
   let authMode = 'login';
 
@@ -213,7 +213,7 @@
     if (!currentUser) {
       cab.classList.add('hidden');
       authBtn.textContent = 'Войти';
-      heroCta.textContent = 'Создать аккаунт';
+      heroCta.textContent = 'Зарегистрироваться';
       return;
     }
     cab.classList.remove('hidden');
@@ -234,7 +234,7 @@
   function setSession(user, token){
     currentUser = user;
     if (token) currentToken = token;
-    if (IS_GH && currentToken) { try { localStorage.setItem('vonex_token', currentToken); } catch(e) {} }
+    if (IS_GH && currentToken) { try { localStorage.setItem('vonex_token', currentToken); setCookie('vonex_token', currentToken, 7); } catch(e) {} }
     localStorage.removeItem('vonex_site_token');
     localStorage.removeItem('vonex_site_session');
     setCookie('vonex_login', user.login, 30);
@@ -323,7 +323,7 @@
     adminLoaded = false;
     currentUser = null;
     currentToken = '';
-    try { localStorage.removeItem('vonex_token'); } catch(e) {}
+    try { localStorage.removeItem('vonex_token'); eraseCookie('vonex_token'); } catch(e) {}
     localStorage.removeItem('vonex_site_token');
     eraseCookie('vonex_session');
     eraseCookie('vonex_login');

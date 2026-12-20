@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="assets/theme-init.js"></script>
+<title>VONEX — Тарифы</title>
+<meta name="description" content="Тарифы VONEX: подписки на Minecraft клиент 1.21.4, 1.12.2 и скоро 26.3. Цены от 75 ₽.">
+<link rel="icon" href="vico.ico">
+<link rel="stylesheet" href="assets/index.css">
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <nav class="nav-links nav-left" aria-label="Навигация">
+      <a class="nav-link" href="index.html">Главная</a>
+      <a class="nav-link active" href="tariffs.html">Тарифы</a>
+      <a class="nav-link hide-m" href="support.html">Поддержка</a>
+    </nav>
+    <div class="nav-center">
+      <a class="logo" href="index.html"><img class="mark" src="assets/logo.png" alt="VONEX"><span class="word">VONEX</span></a>
+    </div>
+    <div class="nav-right">
+      <button class="season-btn hide-m" id="seasonMoney" type="button" aria-label="Денежный режим"><img class="season-photo" src="assets/dollar.png" alt="" width="25" height="25"></button>
+      <button class="season-btn hide-m" id="seasonSnow" type="button" aria-label="Снежный режим"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8v18.4"/><path d="M4 7.4l16 9.2M20 7.4L4 16.6"/><path d="M9.4 5L12 7.3 14.6 5M9.4 19L12 16.7 14.6 19"/><path d="M5.8 12.9L8.6 13.5l.8-2.7M18.2 11.1l-2.8-.6-.8 2.7"/></svg></button>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Тема">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.2A8.6 8.6 0 1 1 9.8 3.4a6.8 6.8 0 0 0 10.8 10.8z"/></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm" id="authBtn" href="login.html">Войти</a>
+      <a class="buy-pill" href="tariffs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>Купить</a>
+    </div>
+  </div>
+</header>
+
+<section class="wrap page-hero" style="padding-bottom:20px">
+  <h1>Тарифы <span class="grad">VONEX</span></h1>
+  <p>Выбери версию и срок. Ключ придёт сразу после покупки — активируй его в личном кабинете, скачай лоадер и заходи в игру.</p>
+</section>
+
+<section class="wrap" style="padding-top:30px">
+  <div class="ver-tabs" role="tablist" aria-label="Версии клиента">
+    <button type="button" class="active" data-ver="v1214">1.21.4</button>
+    <button type="button" data-ver="v1122">1.12.2</button>
+    <button type="button" data-ver="v263">26.3 · скоро</button>
+  </div>
+
+  <div class="ver-panel active" id="v1214">
+    <h3 class="ver-title">Vonex 1.21.4<small>Основная версия для Funtime, SpookyTime и ReallyWorld</small></h3>
+    <div class="price-grid">
+      <div class="price"><div class="days">30 дней</div><div class="big">149 ₽</div><div class="per">30 дней доступа</div>
+        <button class="btn btn-white buy-btn" type="button">Купить</button></div>
+      <div class="price hot"><div class="hot-badge">ПОПУЛЯРНЫЙ</div><div class="days">90 дней</div><div class="big">349 ₽</div><div class="per">90 дней доступа</div>
+        <button class="btn btn-anim buy-btn" type="button">Купить</button></div>
+      <div class="price"><div class="days">365 дней</div><div class="big">1 299 ₽</div><div class="per">365 дней доступа</div>
+        <button class="btn btn-white buy-btn" type="button">Купить</button></div>
+      <div class="price"><div class="days">Beta</div><div class="big">799 ₽</div><div class="per">только с обычной подпиской, на её срок</div>
+        <button class="btn btn-white buy-btn" type="button">Купить</button></div>
+    </div>
+  </div>
+
+  <div class="ver-panel" id="v1122">
+    <h3 class="ver-title">Vonex 1.12.2<small>Классическая версия по сниженным ценам</small></h3>
+    <div class="price-grid">
+      <div class="price"><div class="days">30 дней</div><div class="big">75 ₽</div><div class="per">30 дней доступа</div>
+        <button class="btn btn-white buy-btn" type="button">Купить</button></div>
+      <div class="price hot"><div class="hot-badge">ПОПУЛЯРНЫЙ</div><div class="days">90 дней</div><div class="big">175 ₽</div><div class="per">90 дней доступа</div>
+        <button class="btn btn-anim buy-btn" type="button">Купить</button></div>
+      <div class="price"><div class="days">365 дней</div><div class="big">650 ₽</div><div class="per">365 дней доступа</div>
+        <button class="btn btn-white buy-btn" type="button">Купить</button></div>
+      <div class="price"><div class="days">Beta</div><div class="big">400 ₽</div><div class="per">только с обычной подпиской, на её срок</div>
+        <button class="btn btn-white buy-btn" type="button">Купить</button></div>
+    </div>
+  </div>
+
+  <div class="ver-panel" id="v263">
+    <h3 class="ver-title">Vonex 26.3<small>Следующая ветка. Цены: версия 1.21.4 + 250 ₽</small></h3>
+    <div class="price-grid">
+      <div class="price"><div class="days">30 дней</div><div class="big">399 ₽</div><div class="per">30 дней доступа</div>
+        <button class="btn btn-ghost buy-btn buy-soon" type="button" disabled>Скоро</button></div>
+      <div class="price hot"><div class="hot-badge">ПОПУЛЯРНЫЙ</div><div class="days">90 дней</div><div class="big">599 ₽</div><div class="per">90 дней доступа</div>
+        <button class="btn btn-ghost buy-btn buy-soon" type="button" disabled>Скоро</button></div>
+      <div class="price"><div class="days">365 дней</div><div class="big">1 549 ₽</div><div class="per">365 дней доступа</div>
+        <button class="btn btn-ghost buy-btn buy-soon" type="button" disabled>Скоро</button></div>
+      <div class="price"><div class="days">Beta</div><div class="big">1 049 ₽</div><div class="per">только с обычной подпиской, на её срок</div>
+        <button class="btn btn-ghost buy-btn buy-soon" type="button" disabled>Скоро</button></div>
+    </div>
+  </div>
+
+  <div class="feat-grid" style="margin-top:64px">
+    <div class="feat-card">
+      <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></div>
+      <h3>Мгновенная выдача</h3>
+      <p>Ключ приходит автоматически сразу после покупки. Активация в кабинете занимает пару секунд.</p>
+    </div>
+    <div class="feat-card">
+      <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Покупка через FunPay</h3>
+      <p>Оплата привычными способами внутри FunPay, с гарантом площадки и автоматической выдачей ключа.</p>
+    </div>
+    <div class="feat-card">
+      <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div>
+      <h3>Всё в одном лоадере</h3>
+      <p>Скачивание лоадера доступно из кабинета при активной подписке. Игра и обновления подтянутся сами.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-logo" href="index.html"><img src="assets/logo.png" alt="">VONEX</a>
+        <p class="foot-about">Приватный Minecraft-клиент для 1.21.4 и 1.12.2: точная ротация, удобный GUI и лоадер, который всё делает сам.</p>
+        <div class="foot-socials">
+          <a class="social-link" href="https://discord.gg/Hq7HhcjBK" target="_blank" rel="noopener" aria-label="Discord"><img src="assets/discord.png" alt="Discord" width="19" height="19"></a>
+          <a class="social-link" href="https://t.me/vonexclient" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/telegram.png" alt="Telegram" width="19" height="19"></a>
+        </div>
+      </div>
+      <div>
+        <h4>Навигация</h4>
+        <a href="index.html">Главная</a>
+        <a href="tariffs.html">Тарифы</a>
+        <a href="cabinet.html">Кабинет</a>
+        <a href="login.html">Вход</a>
+      </div>
+      <div>
+        <h4>Информация</h4>
+        <a href="faq.html">FAQ</a>
+        <a href="rules.html">Правила</a>
+        <a href="terms.html">Условия эксплуатации</a>
+      </div>
+      <div>
+        <h4>Поддержка</h4>
+        <a href="support.html">Поддержка</a>
+        <a href="status.html">Статус сервисов</a>
+        <a href="https://t.me/vonexclient" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://discord.gg/Hq7HhcjBK" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> VONEX</span>
+      <span>Minecraft 1.21.4 · 1.12.2</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.ver-tabs button');
+  var panels = document.querySelectorAll('.ver-panel');
+  function activate(id){
+    tabs.forEach(function(b){ b.classList.toggle('active', b.dataset.ver === id); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === id); });
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ activate(b.dataset.ver); }); });
+  var hash = (location.hash || '').replace('#', '');
+  if (hash && document.getElementById(hash)) activate(hash);
+  document.querySelectorAll('.buy-btn').forEach(function(b){
+    if (b.disabled) return;
+    b.addEventListener('click', function(){ window.open('https://funpay.com/users/20033833/', '_blank'); });
+  });
+})();
+</script>
+</body>
+</html>
