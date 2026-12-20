@@ -106,6 +106,9 @@
     invalid_key: 'Некорректный ключ',
     key_used: 'Этот ключ уже активирован',
     bad_token: 'Сессия истекла. Войдите снова.',
+    banned: 'Аккаунт заблокирован администратором',
+    ip_banned: 'Доступ с этого IP заблокирован',
+    revoked: 'Аккаунт заблокирован администратором',
     hwid_mismatch: 'HWID не совпадает с устройством регистрации',
     subscription_expired: 'Подписка истекла. Активируйте ключ.',
     captcha_failed: 'Подтвердите, что вы не робот',
@@ -132,7 +135,7 @@
       'change-password': ['/change-password', { token: currentToken, currentPassword: payload.currentPassword, newPassword: payload.newPassword }],
       'reset-hwid': ['/reset-hwid', { token: currentToken, password: payload.password, hwid: payload.hwid }],
       'admin-users': ['/admin/users', { token: currentToken }],
-      'admin-action': ['/admin/action', { token: currentToken, action: payload.action, uid: payload.uid, days: payload.days }]
+      'admin-action': ['/admin/action', { token: currentToken, action: payload.action, uid: payload.uid, days: payload.days, ip: payload.ip, reason: payload.reason }]
     };
     const r = routes[action];
     if (!r) { const e = new Error('Неизвестное действие'); e.server = true; throw e; }
@@ -144,8 +147,8 @@
       e.server = true; e.code = data && data.error; throw e;
     }
     if (action === 'reset-password') return { ok: true };
-    if (action === 'admin-users') return { ok: true, users: data.users || [] };
-    if (action === 'admin-action') return { ok: true, user: data.user ? ghUser(data.user) : null };
+    if (action === 'admin-users') return { ok: true, users: data.users || [], ip_bans: data.ip_bans || [] };
+    if (action === 'admin-action') return { ok: true, user: data.user ? ghUser(data.user) : null, ip_bans: data.ip_bans || [] };
     if (data.token) {
       currentToken = data.token;
       try { localStorage.setItem('vonex_token', data.token); setCookie('vonex_token', data.token, 7); } catch(e) {}
@@ -272,13 +275,13 @@
       who.textContent = u.login;
       const meta = document.createElement('span');
       meta.className = 'meta';
-      meta.textContent = 'UID ' + u.uid + ' · подписка до ' + (u.sub_until ? fmtDateTime(u.sub_until) : '—');
+      meta.textContent = 'UID ' + u.uid + ' · подписка: ' + ((u.sub_until && u.sub_until > nowSec()) ? fmtDateTime(u.sub_until) : 'не активна') + (u.revoked ? ' · ЗАБАНЕН' + (u.ban_reason ? ': ' + u.ban_reason : '') : '');
       row.appendChild(who);
       row.appendChild(meta);
       if (u.revoked) {
         const badge = document.createElement('span');
         badge.className = 'badge-revoked';
-        badge.textContent = 'ОТЗВАН';
+        badge.textContent = 'ЗАБАНЕН';
         row.appendChild(badge);
       }
       const sp = document.createElement('span');
@@ -304,8 +307,8 @@
       if (!isSelf) {
         mkBtn('Сброс HWID', 'reset-hwid');
         mkBtn('Снять подписку', 'expire', 'Снять подписку у ' + u.login + '?');
-        if (u.revoked) mkBtn('Вернуть доступ', 'unrevoke');
-        else mkBtn('Отозвать лоадер', 'revoke', 'Отозвать доступ у ' + u.login + '? Лоадер удалит себя при следующем запуске.');
+        if (u.revoked) mkBtn('Разбанить', 'unrevoke', 'Разбанить ' + u.login + '?');
+        else mkBtn('Бан', 'revoke', 'Забанить ' + u.login + '? Доступ к сайту и лоадеру будет закрыт.');
       }
       box.appendChild(row);
     }
@@ -341,13 +344,13 @@
     } catch(e) {
       // only an explicit bad_token ends the session; transient failures
       // (Render cold start, network, deploy) must not wipe the stored token
-      if (e && e.code === 'bad_token') { clearSession(); return; }
+      if (e && (e.code === 'bad_token' || e.code === 'banned' || e.code === 'ip_banned')) { clearSession(); return; }
       try {
         await new Promise(r => setTimeout(r, 2000));
         const d = await authCall('me', {});
         setSession(d.user, null);
       } catch(e2) {
-        if (e2 && e2.code === 'bad_token') clearSession();
+        if (e2 && (e2.code === 'bad_token' || e2.code === 'banned' || e2.code === 'ip_banned')) clearSession();
         else renderSession();
       }
     }

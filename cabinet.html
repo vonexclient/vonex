@@ -81,7 +81,6 @@
       <div class="cab-actions" style="margin-top:0">
         <a class="btn btn-white" href="#" id="dl64">Скачать 64-bit</a>
         <a class="btn btn-ghost" href="#" id="dl32">Скачать 32-bit</a>
-        <button class="btn btn-ghost" id="dl263" type="button" disabled>26.3 — скоро</button>
         <button class="btn btn-ghost" id="logoutBtn" type="button">Выйти</button>
       </div>
       <p class="cab-note">Лоадер один для всех версий и скачивается при любой активной подписке. Клиент 1.12.2 подтянется в лоадере только при активной подписке на 1.12.2.</p>
@@ -115,6 +114,13 @@
       </div>
       <div id="adminUsers"></div>
       <div class="cab-msg" id="adminMsg"></div>
+      <h3 class="admin-title">IP-баны</h3>
+      <div class="keyform" style="margin-top:0">
+        <input id="banIpInput" placeholder="IP-адрес, например 203.0.113.7" autocomplete="off">
+        <input id="banIpReason" placeholder="Причина (необязательно)" autocomplete="off">
+        <button class="btn btn-ghost" id="banIpBtn" type="button">Забанить IP</button>
+      </div>
+      <div id="ipBansList" style="margin-top:14px"></div>
     </div>
   </div>
 </section>
@@ -147,7 +153,7 @@
         <h4>Поддержка</h4>
         <a href="support.html">Поддержка</a>
         <a href="status.html">Статус сервисов</a>
-        <a href="https://t.me/vonexclient" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://t.me/L1nkeds" target="_blank" rel="noopener">Telegram</a>
         <a href="https://discord.gg/Hq7HhcjBK" target="_blank" rel="noopener">Discord</a>
       </div>
     </div>
@@ -184,6 +190,18 @@
   </div>
 </div>
 
+
+<div class="modal-overlay" id="banModal" style="z-index:120">
+  <div class="auth-card">
+    <h3>Бан пользователя</h3>
+    <p class="auth-sub" id="banUserName">—</p>
+    <input id="banReasonInput" placeholder="Причина бана (необязательно)" autocomplete="off">
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn btn-ghost" id="banCancel" type="button" style="flex:1;justify-content:center">Отмена</button>
+      <button class="btn btn-white" id="banConfirm" type="button" style="flex:1;justify-content:center;background:#e5484d;color:#fff">Забанить</button>
+    </div>
+  </div>
+</div>
 <script src="assets/cabinet.js"></script>
 </body>
 </html>
