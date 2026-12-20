@@ -109,6 +109,8 @@
     banned: 'Аккаунт заблокирован администратором',
     ip_banned: 'Доступ с этого IP заблокирован',
     revoked: 'Аккаунт заблокирован администратором',
+    hwid_reset_paid: 'Сброс HWID платный — нужен ключ с FunPay',
+    bad_hwid: 'Некорректный HWID: нужны 64 hex-символа',
     hwid_mismatch: 'HWID не совпадает с устройством регистрации',
     subscription_expired: 'Подписка истекла. Активируйте ключ.',
     captcha_failed: 'Подтвердите, что вы не робот',
@@ -134,6 +136,7 @@
       'reset-password': ['/reset-password', { login: payload.login, code: payload.code, password: payload.pass, turnstile: payload.turnstile }],
       'change-password': ['/change-password', { token: currentToken, currentPassword: payload.currentPassword, newPassword: payload.newPassword }],
       'reset-hwid': ['/reset-hwid', { token: currentToken, password: payload.password, hwid: payload.hwid }],
+      'reset-hwid-paid': ['/reset-hwid-paid', { token: currentToken, password: payload.password, newHwid: payload.newHwid, key: payload.key }],
       'admin-users': ['/admin/users', { token: currentToken }],
       'admin-action': ['/admin/action', { token: currentToken, action: payload.action, uid: payload.uid, days: payload.days, ip: payload.ip, reason: payload.reason }]
     };

@@ -109,6 +109,8 @@
     banned: 'Аккаунт заблокирован администратором',
     ip_banned: 'Доступ с этого IP заблокирован',
     revoked: 'Аккаунт заблокирован администратором',
+    hwid_reset_paid: 'Сброс HWID платный — нужен ключ с FunPay',
+    bad_hwid: 'Некорректный HWID: нужны 64 hex-символа',
     hwid_mismatch: 'HWID не совпадает с устройством регистрации',
     subscription_expired: 'Подписка истекла. Активируйте ключ.',
     captcha_failed: 'Подтвердите, что вы не робот',
@@ -134,6 +136,7 @@
       'reset-password': ['/reset-password', { login: payload.login, code: payload.code, password: payload.pass, turnstile: payload.turnstile }],
       'change-password': ['/change-password', { token: currentToken, currentPassword: payload.currentPassword, newPassword: payload.newPassword }],
       'reset-hwid': ['/reset-hwid', { token: currentToken, password: payload.password, hwid: payload.hwid }],
+      'reset-hwid-paid': ['/reset-hwid-paid', { token: currentToken, password: payload.password, newHwid: payload.newHwid, key: payload.key }],
       'admin-users': ['/admin/users', { token: currentToken }],
       'admin-action': ['/admin/action', { token: currentToken, action: payload.action, uid: payload.uid, days: payload.days, ip: payload.ip, reason: payload.reason }]
     };
@@ -635,17 +638,20 @@
       m.textContent = 'Пароль изменён.'; m.className = 'cab-msg ok';
     } catch(e) { m.textContent = e.message || 'Ошибка'; m.className = 'cab-msg err'; }
   });
-  const resetHwidBtn = $('resetHwidBtn');
-  if (resetHwidBtn) resetHwidBtn.addEventListener('click', async () => {
-    const pass = $('hwidPass').value;
-    const m = $('hwidMsg');
+  const paidResetBtn = $('paidResetBtn');
+  if (paidResetBtn) paidResetBtn.addEventListener('click', async () => {
+    const pass = $('paidPass').value;
+    const key = $('paidKey').value.trim();
+    const newHwid = $('paidNewHwid').value.trim();
+    const m = $('paidMsg');
     if (!pass) { m.textContent = 'Введите пароль'; m.className = 'cab-msg err'; return; }
+    if (!key) { m.textContent = 'Введите ключ сброса HWID (продаётся на FunPay)'; m.className = 'cab-msg err'; return; }
+    if (newHwid && !/^[0-9a-fA-F]{64}$/.test(newHwid)) { m.textContent = 'Новый HWID должен состоять из 64 hex-символов. Или оставьте поле пустым.'; m.className = 'cab-msg err'; return; }
     try {
-      const hwid = await fingerprintHWID();
-      const d = await authCall('reset-hwid', { token: currentToken, password: pass, hwid });
+      const d = await authCall('reset-hwid-paid', { token: currentToken, password: pass, key, newHwid });
       setSession(d.user, d.token);
-      $('hwidPass').value = '';
-      m.textContent = 'HWID сброшен на это устройство.';
+      $('paidPass').value = ''; $('paidKey').value = ''; $('paidNewHwid').value = '';
+      m.textContent = 'HWID сброшен. ' + (newHwid ? 'Привязан к указанному устройству.' : 'Привяжется при следующем входе в лоадер на новом ПК.');
       m.className = 'cab-msg ok';
     } catch(e) { m.textContent = e.message || 'Ошибка'; m.className = 'cab-msg err'; }
   });
